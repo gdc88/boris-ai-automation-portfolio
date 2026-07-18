@@ -5,6 +5,7 @@ Practical AI automation, Microsoft 365 / Google Workspace workflows, safe AI-age
 ## Live site
 
 - GitHub Pages: <https://gdc88.github.io/boris-ai-automation-portfolio/>
+- Preferred contact: <https://www.linkedin.com/in/boris-winebrand/>
 - Repository: <https://github.com/gdc88/boris-ai-automation-portfolio>
 
 ## Live-site design direction
@@ -55,4 +56,4 @@ Boris has 14+ years of IT infrastructure and support experience across Windows S
 
 ## Contact
 
-Available for Germany/DACH freelance projects and subcontracting. Current public contact placeholder: [GitHub profile](https://github.com/gdc88); replace with the preferred email/LinkedIn/Calendly before active outreach.
+Available for Germany/DACH freelance projects and subcontracting. Preferred contact: [LinkedIn](https://www.linkedin.com/in/boris-winebrand/). Technical proof and portfolio source: [GitHub](https://github.com/gdc88).

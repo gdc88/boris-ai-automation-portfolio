@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Boris Winebrand — AI Operations & Automation</title>
   <meta name="description" content="Safe AI automation, Microsoft 365 / Google Workspace workflows, and approval-gated AI operations for small businesses and teams." />
+  <link rel="canonical" href="https://gdc88.github.io/boris-ai-automation-portfolio/" />
+  <meta property="og:title" content="Boris Winebrand — AI Operations & Automation" />
+  <meta property="og:description" content="Approval-gated AI automation for repetitive business workflows across M365, Google Workspace, documents, support, research, and spreadsheets." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gdc88.github.io/boris-ai-automation-portfolio/" />
+  <meta property="og:image" content="https://gdc88.github.io/boris-ai-automation-portfolio/assets/portfolio-home-screenshot.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --bg: #041c1c;
@@ -46,6 +53,7 @@
     h1 { font-size:clamp(40px, 7vw, 78px); line-height:.94; margin:0 0 22px; letter-spacing:-.055em; }
     .lead { color:var(--text-2); font-size:clamp(18px, 2.1vw, 22px); max-width:760px; margin:0 0 28px; }
     .actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .contact-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 16px; border-radius:12px; border:1px solid var(--line); text-decoration:none; font-weight:700; transition:transform .15s ease, background .15s ease, border-color .15s ease; }
     .btn:hover { transform:translateY(-1px); }
     .btn-primary { background:var(--text); color:var(--bg); border-color:var(--text); }
@@ -73,11 +81,23 @@
     .demo-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .demo-card { border-radius:20px; overflow:hidden; } .demo-card img{width:100%;display:block;background:#031313}.demo-body{padding:18px}.demo-body h3{margin:0 0 8px}.demo-body p{margin:0;color:var(--text-2)}
     .case-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .case { display:flex; gap:12px; padding:16px; border:1px solid var(--line); border-radius:16px; background:rgba(255,230,203,.04); text-decoration:none; } .case:hover{background:rgba(255,230,203,.07);border-color:color-mix(in srgb,var(--ring) 42%,transparent)} .case .icon{flex:0 0 34px;width:34px;height:34px;border-radius:12px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.35)} .case b{display:block;margin-bottom:4px}.case span{color:var(--muted);font-size:14px}
     .audit-box { border-radius:24px; padding:28px; display:grid; grid-template-columns:1.2fr .8fr; gap:20px; background:linear-gradient(135deg, rgba(74,140,209,.14), rgba(255,230,203,.055)); } .audit-list{margin:0;padding-left:20px;color:var(--text-2)} .audit-list li{margin:8px 0}.price{font-size:38px;line-height:1;font-weight:800;letter-spacing:-.05em}.small{font-family:var(--mono);font-size:12px;color:var(--muted)}
-    .cta-box { border:1px solid var(--line); border-radius:24px; padding:28px; background:linear-gradient(135deg, rgba(52,211,153,.14), rgba(255,230,203,.06)); display:flex; justify-content:space-between; gap:20px; align-items:center; } .cta-box p{color:var(--text-2);margin:7px 0 0;max-width:680px}
+    .cta-box { border:1px solid var(--line); border-radius:24px; padding:28px; background:linear-gradient(135deg, rgba(52,211,153,.14), rgba(255,230,203,.06)); display:flex; justify-content:space-between; gap:20px; align-items:center; } .cta-box p{color:var(--text-2);margin:7px 0 0;max-width:760px}
+    .contact-note { margin-top:10px; color:var(--muted); font-family:var(--mono); font-size:12px; }
     footer { padding:28px 0 44px; color:var(--muted); font-family:var(--mono); font-size:12px; border-top:1px solid var(--line); }
     @media (max-width: 880px){.hero,.about,.audit-box{grid-template-columns:1fr;padding-top:44px}.grid,.process,.demo-grid{grid-template-columns:1fr}.case-list{grid-template-columns:1fr}.cta-box{flex-direction:column;align-items:flex-start}.navlinks{display:none}}
     @media (max-width: 560px){.status-grid,.kanban-preview{grid-template-columns:1fr}.hero{padding-top:34px}}
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Boris Winebrand",
+    "url": "https://gdc88.github.io/boris-ai-automation-portfolio/",
+    "sameAs": ["https://www.linkedin.com/in/boris-winebrand/", "https://github.com/gdc88"],
+    "jobTitle": "AI Operations & Automation Consultant",
+    "knowsAbout": ["AI automation", "Microsoft 365", "Google Workspace", "IT operations", "approval-gated agents"]
+  }
+  </script>
 </head>
 <body>
   <header><nav class="shell"><div class="brand"><span class="logo" aria-hidden="true"></span><span>Boris Winebrand</span></div><div class="navlinks" aria-label="Page navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#demos">Demos</a><a href="#audit">Audit</a><a href="#contact">Contact</a></div></nav></header>
@@ -87,7 +107,7 @@
         <div class="eyebrow"><span class="pill"><span class="dot"></span>AI Operations</span><span class="pill">Microsoft 365</span><span class="pill">Google Workspace</span><span class="pill">Approval-gated agents</span></div>
         <h1>Safe AI automation for real business workflows.</h1>
         <p class="lead">I help small businesses and teams turn repetitive email, document, support, research, and spreadsheet work into practical AI-assisted systems — with human approval gates, fake-data testing, documentation, and clear operational boundaries.</p>
-        <div class="actions"><a class="btn btn-primary" href="#audit">Get the AI Workflow Audit</a><a class="btn btn-secondary" href="#demos">View demo patterns</a></div>
+        <div class="actions"><a class="btn btn-primary" href="#audit">Get the AI Workflow Audit</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/boris-winebrand/" rel="me noopener" target="_blank">Connect on LinkedIn</a><a class="btn btn-secondary" href="#demos">View demos</a></div>
       </div>
       <aside class="dashboard-card" aria-label="AI operations dashboard preview"><div class="card-top"><span>workflow-control-plane</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="status-grid"><div class="metric"><small>Audit candidates</small><strong>12</strong><span>scored by buyer pain</span></div><div class="metric"><small>Human gates</small><strong>100%</strong><span>before external action</span></div><div class="metric"><small>First sprint</small><strong>1</strong><span>workflow end-to-end</span></div><div class="metric"><small>Risk posture</small><strong>Safe</strong><span>fake-data first</span></div></div><div class="kanban-preview"><div class="lane"><h3><span class="dot" style="background:var(--lilac)"></span> Triage</h3><div class="task"><b>Email/doc bottleneck</b><em>audit candidate</em></div></div><div class="lane"><h3><span class="dot" style="background:var(--amber)"></span> Ready</h3><div class="task"><b>Fake-data prototype</b><em>approval gate</em></div></div><div class="lane"><h3><span class="dot"></span> Running</h3><div class="task"><b>Automation sprint</b><em>docs + handover</em></div></div></div></aside>
     </section>
@@ -102,10 +122,10 @@
 
     <section id="cases"><div class="section-head"><h2>Proof patterns</h2><p>Reusable patterns from existing AI-operations workflows, converted into client-safe case studies.</p></div><div class="case-list"><a class="case" href="case-studies/personal-radar-source-intelligence.md"><span class="icon"></span><span><b>Personal Radar & Source Intelligence</b><span>Market, tool, and opportunity monitoring with evidence labels.</span></span></a><a class="case" href="case-studies/ai-job-search-workflow.md"><span class="icon"></span><span><b>AI Job Search Workflow</b><span>Strict filtering, verification, and human-approved decisions.</span></span></a><a class="case" href="case-studies/safe-ai-employee-framework.md"><span class="icon"></span><span><b>Safe AI Employee Framework</b><span>READ / DRAFT / ACTION modes and approval matrices.</span></span></a><a class="case" href="case-studies/m365-google-workspace-automation.md"><span class="icon"></span><span><b>M365 / Google Workspace Automation</b><span>Practical email, document, meeting, and spreadsheet workflows.</span></span></a></div></section>
 
-    <section id="audit"><div class="audit-box"><div><span class="pill"><span class="dot"></span>Lead magnet / first conversation</span><h2>AI Workflow Audit</h2><p class="muted">A small, safe diagnostic for one repeated workflow. Useful before any automation spend, tool selection, or real-account access.</p><ul class="audit-list"><li>Workflow map and bottleneck summary.</li><li>Safety classification: READ, DRAFT, or ACTION.</li><li>Fake-data prototype recommendation.</li><li>Human approval gates and implementation estimate.</li></ul></div><div><div class="price">€250–€450</div><p class="small">price hypothesis for a fixed-scope diagnostic; adjust after first client conversations</p><div class="actions" style="margin-top:18px"><a class="btn btn-primary" href="assets/ai-workflow-audit-one-page.pdf">Download one-page PDF</a><a class="btn btn-secondary" href="https://github.com/gdc88">Contact via GitHub</a></div></div></div></section>
+    <section id="audit"><div class="audit-box"><div><span class="pill"><span class="dot"></span>Lead magnet / first conversation</span><h2>AI Workflow Audit</h2><p class="muted">A small, safe diagnostic for one repeated workflow. Useful before any automation spend, tool selection, or real-account access.</p><ul class="audit-list"><li>Workflow map and bottleneck summary.</li><li>Safety classification: READ, DRAFT, or ACTION.</li><li>Fake-data prototype recommendation.</li><li>Human approval gates and implementation estimate.</li></ul></div><div><div class="price">€250–€450</div><p class="small">price hypothesis for a fixed-scope diagnostic; adjust after first client conversations</p><div class="actions" style="margin-top:18px"><a class="btn btn-primary" href="assets/ai-workflow-audit-one-page.pdf">Download one-page PDF</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/boris-winebrand/" rel="me noopener" target="_blank">Message on LinkedIn</a></div></div></div></section>
 
-    <section id="contact"><div class="cta-box"><div><h2>Start with one repeated workflow.</h2><p>Send me a weekly manual workflow. I’ll tell you whether it is safe and worth automating first — and what should stay human-approved.</p></div><a class="btn btn-primary" href="https://github.com/gdc88">Contact Boris</a></div></section>
+    <section id="contact"><div class="cta-box"><div><h2>Start with one repeated workflow.</h2><p>Send me a weekly manual workflow on LinkedIn. I’ll tell you whether it is safe and worth automating first — and what should stay human-approved.</p><div class="contact-note">Preferred contact: LinkedIn · Proof / technical artifacts: GitHub</div></div><div class="contact-actions"><a class="btn btn-primary" href="https://www.linkedin.com/in/boris-winebrand/" rel="me noopener" target="_blank">Message Boris on LinkedIn</a><a class="btn btn-secondary" href="https://github.com/gdc88" rel="noopener" target="_blank">View GitHub proof</a></div></div></section>
   </main>
-  <footer><div class="shell">Boris Winebrand · AI Operations & Automation · Germany/DACH freelance projects and subcontracting · Contact placeholder: GitHub profile until a public email/LinkedIn is chosen</div></footer>
+  <footer><div class="shell">Boris Winebrand · AI Operations & Automation · Germany/DACH freelance projects and subcontracting · Preferred contact: LinkedIn (https://www.linkedin.com/in/boris-winebrand/) · Technical proof: GitHub (https://github.com/gdc88)</div></footer>
 </body>
 </html>
