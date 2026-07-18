@@ -14,6 +14,8 @@ The landing page uses a dark teal / cream / emerald style inspired by Boris's pr
 
 ![Portfolio homepage preview](assets/portfolio-home-screenshot.png)
 
+Mobile preview: `assets/portfolio-mobile-screenshot.png`
+
 ## What I do
 
 I help teams identify and implement safe, useful automations for repetitive office, support, document, and research workflows.
@@ -37,15 +39,16 @@ Boris has 14+ years of IT infrastructure and support experience across Windows S
 | `assets/workflow-audit-demo.svg` | fake-data workflow scoring board |
 | `assets/approval-gates-demo.svg` | READ / DRAFT / APPROVE / ACTION safety flow |
 | `assets/ai-workflow-audit-one-page.pdf` | one-page client-facing audit PDF |
+| `case-studies/sample-ai-workflow-audit.html` | fake-data sample deliverable |
 
 ## Portfolio case studies
 
 | Case study | Focus |
 |---|---|
-| [Personal Radar & Source Intelligence](case-studies/personal-radar-source-intelligence.md) | structured research and opportunity discovery |
-| [AI Job Search Workflow](case-studies/ai-job-search-workflow.md) | safe filtering, verification, and tracking |
-| [Safe AI Employee Framework](case-studies/safe-ai-employee-framework.md) | approval gates and operational boundaries |
-| [M365 / Google Workspace Automation Concepts](case-studies/m365-google-workspace-automation.md) | client-safe workflow demos |
+| [Personal Radar & Source Intelligence](case-studies/personal-radar-source-intelligence.html) | structured research and opportunity discovery |
+| [AI-Assisted Decision Pipeline](case-studies/ai-job-search-workflow.html) | safe filtering, verification, and tracking |
+| [Safe AI Employee Framework](case-studies/safe-ai-employee-framework.html) | approval gates and operational boundaries |
+| [M365 / Google Workspace Automation Concepts](case-studies/m365-google-workspace-automation.html) | client-safe workflow demos |
 
 ## Services
 
