@@ -4,31 +4,262 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Boris Winebrand — AI Operations & Automation</title>
+  <meta name="description" content="Safe AI automation, Microsoft 365 / Google Workspace workflows, and approval-gated AI operations for small businesses and teams." />
   <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:980px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#162033;background:#f7f8fb}
-    .hero{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:32px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
-    h1{font-size:42px;line-height:1.1;margin:0 0 16px} h2{margin-top:36px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px}.tag{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:4px 10px;margin:4px 4px 4px 0}.cta{display:inline-block;background:#111827;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}
+    :root {
+      --bg: #041c1c;
+      --bg-2: #062727;
+      --surface: color-mix(in srgb, #ffe6cb 5%, #041c1c);
+      --surface-2: color-mix(in srgb, #ffe6cb 8%, #041c1c);
+      --surface-3: color-mix(in srgb, #34d399 10%, #041c1c);
+      --text: #ffe6cb;
+      --text-2: color-mix(in srgb, #ffe6cb 78%, transparent);
+      --muted: color-mix(in srgb, #ffe6cb 58%, transparent);
+      --line: color-mix(in srgb, #ffe6cb 16%, transparent);
+      --ring: #ffe6cb;
+      --green: #34d399;
+      --amber: #d4b348;
+      --blue: #4a8cd1;
+      --lilac: #b47dd6;
+      --danger: #f87171;
+      --radius: 16px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .34);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(52, 211, 153, .24), transparent 34rem),
+        radial-gradient(circle at 85% 12%, rgba(255, 230, 203, .13), transparent 30rem),
+        linear-gradient(180deg, var(--bg), #031313 70%, #020b0b);
+      line-height: 1.55;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .08;
+      background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 70%);
+    }
+
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 720; letter-spacing: .01em; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--text), var(--green));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 0 28px rgba(52,211,153,.35);
+    }
+    .navlinks { display: flex; gap: 10px; flex-wrap: wrap; color: var(--text-2); font-size: 14px; }
+    .navlinks a { text-decoration: none; border: 1px solid transparent; padding: 7px 10px; border-radius: 999px; }
+    .navlinks a:hover { border-color: var(--line); background: rgba(255,230,203,.05); color: var(--text); }
+
+    .hero { padding: 72px 0 38px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; }
+    .eyebrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+      color: var(--text-2); padding: 6px 10px; font-size: 12px;
+      font-family: var(--mono); letter-spacing: .02em;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--green); box-shadow: 0 0 16px var(--green); }
+    h1 { font-size: clamp(40px, 7vw, 78px); line-height: .94; margin: 0 0 22px; letter-spacing: -.055em; }
+    .lead { color: var(--text-2); font-size: clamp(18px, 2.1vw, 22px); max-width: 760px; margin: 0 0 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 16px; border-radius: 12px;
+      border: 1px solid var(--line); text-decoration: none; font-weight: 700;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn-secondary { background: rgba(255,230,203,.06); color: var(--text); }
+
+    .dashboard-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,230,203,.075), rgba(255,230,203,.035));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .dashboard-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 20% 0%, rgba(52,211,153,.22), transparent 45%), linear-gradient(135deg, rgba(255,230,203,.09), transparent 45%);
+    }
+    .card-top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); color: var(--muted); font-size: 12px; }
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots i { display:block; width:9px; height:9px; border-radius:50%; background: var(--line); }
+    .window-dots i:nth-child(1){background:var(--danger)} .window-dots i:nth-child(2){background:var(--amber)} .window-dots i:nth-child(3){background:var(--green)}
+    .status-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 16px; }
+    .metric { border: 1px solid var(--line); border-radius: 16px; background: rgba(4,28,28,.6); padding: 14px; }
+    .metric small { color: var(--muted); font-size: 12px; }
+    .metric strong { display:block; font-size: 28px; line-height:1.1; margin-top:6px; letter-spacing:-.03em; }
+    .metric span { color: var(--green); font-family: var(--mono); font-size: 12px; }
+
+    .kanban-preview { position: relative; padding: 0 16px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .lane { border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--surface) 86%, transparent); padding: 10px; min-height: 132px; }
+    .lane h3 { margin: 0 0 8px; font-size: 12px; color: var(--text-2); display:flex; align-items:center; gap:7px; }
+    .task { border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 12px; padding: 9px; margin-top: 8px; background: rgba(255,230,203,.045); }
+    .task b { display:block; font-size: 12px; margin-bottom: 5px; }
+    .task em { font-style: normal; font-family: var(--mono); color: var(--muted); font-size: 11px; }
+
+    section { padding: 44px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:22px; margin-bottom:18px; }
+    h2 { font-size: clamp(28px, 4vw, 42px); margin:0; letter-spacing:-.04em; }
+    .section-head p { margin:0; color:var(--muted); max-width:560px; }
+    .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+    .card {
+      border:1px solid var(--line); border-radius:var(--radius);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      padding:20px; min-height:190px; box-shadow: 0 1px 0 rgba(255,255,255,.04) inset;
+    }
+    .card h3 { margin:0 0 10px; font-size:18px; }
+    .card p { margin:0; color:var(--text-2); }
+    .card .tag { margin-top:18px; display:inline-flex; font-family:var(--mono); color:var(--muted); font-size:12px; }
+
+    .process { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; }
+    .step { border:1px dashed var(--line); border-radius:14px; padding:14px; background:rgba(255,230,203,.035); }
+    .step span { font-family:var(--mono); color:var(--green); font-size:12px; }
+    .step b { display:block; margin-top:8px; font-size:14px; }
+
+    .case-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .case { display:flex; gap:12px; padding:16px; border:1px solid var(--line); border-radius:16px; background:rgba(255,230,203,.04); text-decoration:none; }
+    .case:hover { background:rgba(255,230,203,.07); border-color:color-mix(in srgb, var(--ring) 42%, transparent); }
+    .case .icon { flex:0 0 34px; width:34px; height:34px; border-radius:12px; background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.35); }
+    .case b { display:block; margin-bottom:4px; }
+    .case span { color:var(--muted); font-size:14px; }
+
+    .cta-box { border:1px solid var(--line); border-radius:24px; padding:28px; background:linear-gradient(135deg, rgba(52,211,153,.14), rgba(255,230,203,.06)); display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .cta-box p { color:var(--text-2); margin:7px 0 0; max-width:680px; }
+    footer { padding:28px 0 44px; color:var(--muted); font-family:var(--mono); font-size:12px; border-top:1px solid var(--line); }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding-top: 44px; }
+      .grid, .process { grid-template-columns: 1fr; }
+      .case-list { grid-template-columns: 1fr; }
+      .cta-box { flex-direction: column; align-items: flex-start; }
+      .navlinks { display:none; }
+    }
+
+    @media (max-width: 560px) {
+      .status-grid, .kanban-preview { grid-template-columns: 1fr; }
+      .hero { padding-top: 34px; }
+    }
   </style>
 </head>
 <body>
-  <section class="hero">
-    <span class="tag">AI Operations</span><span class="tag">Microsoft 365</span><span class="tag">Google Workspace</span><span class="tag">Safe Automation</span>
-    <h1>Safe AI automation for small businesses and teams</h1>
-    <p>I help teams turn repetitive email, document, support, research, and spreadsheet workflows into practical AI-assisted systems — with human approval gates, fake-data testing, documentation, and clear operational boundaries.</p>
-    <a class="cta" href="mailto:contact@example.com">Book an AI Workflow Audit</a>
-  </section>
-  <h2>Services</h2>
-  <div class="grid">
-    <div class="card"><h3>AI Workflow Audit</h3><p>Map 1–5 workflows, identify safe automation candidates, risks, and implementation estimates.</p></div>
-    <div class="card"><h3>Automation Sprint</h3><p>Implement one workflow end-to-end using M365, Google Workspace, n8n, Make, or APIs.</p></div>
-    <div class="card"><h3>Automation Care</h3><p>Monthly improvements, fixes, monitoring, and documentation for existing workflows.</p></div>
-  </div>
-  <h2>Principles</h2>
-  <ul>
-    <li>Human approval before external actions.</li>
-    <li>Fake-data sandbox before real accounts.</li>
-    <li>Minimal permissions and clear documentation.</li>
-    <li>No black-box automation promises.</li>
-  </ul>
+  <header>
+    <nav class="shell">
+      <div class="brand"><span class="logo" aria-hidden="true"></span><span>Boris Winebrand</span></div>
+      <div class="navlinks" aria-label="Page navigation">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#cases">Proof</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="pill"><span class="dot"></span>AI Operations</span>
+          <span class="pill">Microsoft 365</span>
+          <span class="pill">Google Workspace</span>
+          <span class="pill">Approval-gated agents</span>
+        </div>
+        <h1>Safe AI automation for real business workflows.</h1>
+        <p class="lead">I help small businesses and teams turn repetitive email, document, support, research, and spreadsheet work into practical AI-assisted systems — with human approval gates, fake-data testing, documentation, and clear operational boundaries.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:contact@example.com?subject=AI%20Workflow%20Audit">Book an AI Workflow Audit</a>
+          <a class="btn btn-secondary" href="#cases">View proof patterns</a>
+        </div>
+      </div>
+
+      <aside class="dashboard-card" aria-label="AI operations dashboard preview">
+        <div class="card-top"><span>workflow-control-plane</span><span class="window-dots"><i></i><i></i><i></i></span></div>
+        <div class="status-grid">
+          <div class="metric"><small>Audit candidates</small><strong>12</strong><span>scored by buyer pain</span></div>
+          <div class="metric"><small>Human gates</small><strong>100%</strong><span>before external action</span></div>
+          <div class="metric"><small>First sprint</small><strong>1</strong><span>workflow end-to-end</span></div>
+          <div class="metric"><small>Risk posture</small><strong>Safe</strong><span>fake-data first</span></div>
+        </div>
+        <div class="kanban-preview">
+          <div class="lane"><h3><span class="dot" style="background:var(--lilac)"></span> Triage</h3><div class="task"><b>Email/doc bottleneck</b><em>audit candidate</em></div></div>
+          <div class="lane"><h3><span class="dot" style="background:var(--amber)"></span> Ready</h3><div class="task"><b>Fake-data prototype</b><em>approval gate</em></div></div>
+          <div class="lane"><h3><span class="dot"></span> Running</h3><div class="task"><b>Automation sprint</b><em>docs + handover</em></div></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <div class="section-head"><h2>Services</h2><p>Focused offers that start with diagnosis and progress only when the workflow is safe, useful, and measurable.</p></div>
+      <div class="grid">
+        <article class="card"><h3>AI Workflow Audit</h3><p>Map 1–5 workflows, identify safe automation candidates, risks, approval gates, and implementation estimates.</p><span class="tag">fixed-scope diagnostic</span></article>
+        <article class="card"><h3>Automation Sprint</h3><p>Implement one workflow end-to-end using M365, Google Workspace, n8n, Make, APIs, or lightweight custom tooling.</p><span class="tag">project implementation</span></article>
+        <article class="card"><h3>Automation Care</h3><p>Monthly improvements, fixes, monitoring, documentation, and safe expansion of working automations.</p><span class="tag">retainer / operations</span></article>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-head"><h2>Operating process</h2><p>A simple control-plane model: discover pain, score value, test safely, implement with boundaries, then maintain.</p></div>
+      <div class="process">
+        <div class="step"><span>01</span><b>Workflow intake</b></div>
+        <div class="step"><span>02</span><b>Buyer-pain scoring</b></div>
+        <div class="step"><span>03</span><b>Risk & data review</b></div>
+        <div class="step"><span>04</span><b>Fake-data demo</b></div>
+        <div class="step"><span>05</span><b>Sprint + handover</b></div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="section-head"><h2>Proof patterns</h2><p>Reusable patterns from existing AI-operations workflows, converted into client-safe case studies.</p></div>
+      <div class="case-list">
+        <a class="case" href="case-studies/personal-radar-source-intelligence.md"><span class="icon"></span><span><b>Personal Radar & Source Intelligence</b><span>Market, tool, and opportunity monitoring with evidence labels.</span></span></a>
+        <a class="case" href="case-studies/ai-job-search-workflow.md"><span class="icon"></span><span><b>AI Job Search Workflow</b><span>Strict filtering, verification, and human-approved decisions.</span></span></a>
+        <a class="case" href="case-studies/safe-ai-employee-framework.md"><span class="icon"></span><span><b>Safe AI Employee Framework</b><span>READ / DRAFT / ACTION modes and approval matrices.</span></span></a>
+        <a class="case" href="case-studies/m365-google-workspace-automation.md"><span class="icon"></span><span><b>M365 / Google Workspace Automation</b><span>Practical email, document, meeting, and spreadsheet workflows.</span></span></a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-box">
+        <div><h2>Start with one repeated workflow.</h2><p>Send me a weekly manual workflow. I’ll tell you whether it is safe and worth automating first — and what should stay human-approved.</p></div>
+        <a class="btn btn-primary" href="mailto:contact@example.com?subject=AI%20Workflow%20Audit">Contact Boris</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">Boris Winebrand · AI Operations & Automation · Germany/DACH freelance projects and subcontracting</div>
+  </footer>
 </body>
 </html>
