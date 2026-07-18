@@ -38,4 +38,4 @@ My approach:
 
 ## Contact
 
-Available for Germany/DACH freelance projects and subcontracting.
+Available for Germany/DACH freelance projects and subcontracting. Current public contact placeholder: [GitHub profile](https://github.com/gdc88); replace with the preferred email/LinkedIn before active outreach.
