@@ -2,6 +2,11 @@
 
 Practical AI automation, Microsoft 365 / Google Workspace workflows, safe AI-agent operations, and IT process improvement for small businesses and teams.
 
+## Live site
+
+- GitHub Pages: <https://gdc88.github.io/boris-ai-automation-portfolio/>
+- Repository: <https://github.com/gdc88/boris-ai-automation-portfolio>
+
 ## Live-site design direction
 
 The landing page uses a dark teal / cream / emerald style inspired by Boris's private Hermes Dashboard Overview and Kanban surfaces: glass cards, soft grid background, status metrics, and kanban-like proof lanes.
@@ -19,6 +24,18 @@ My approach:
 - clear documentation and handover,
 - practical IT operations mindset,
 - no black-box automation promises.
+
+## About Boris
+
+Boris has 14+ years of IT infrastructure and support experience across Windows Server, Microsoft 365 / Azure AD, VMware/lab operations, networking, endpoint support, Google Workspace, Linux basics, and troubleshooting. This portfolio positions that background for pragmatic AI automation and approval-gated agent workflows.
+
+## Portfolio demos and lead magnet
+
+| Asset | Purpose |
+|---|---|
+| `assets/workflow-audit-demo.svg` | fake-data workflow scoring board |
+| `assets/approval-gates-demo.svg` | READ / DRAFT / APPROVE / ACTION safety flow |
+| `assets/ai-workflow-audit-one-page.pdf` | one-page client-facing audit PDF |
 
 ## Portfolio case studies
 
@@ -38,4 +55,4 @@ My approach:
 
 ## Contact
 
-Available for Germany/DACH freelance projects and subcontracting. Current public contact placeholder: [GitHub profile](https://github.com/gdc88); replace with the preferred email/LinkedIn before active outreach.
+Available for Germany/DACH freelance projects and subcontracting. Current public contact placeholder: [GitHub profile](https://github.com/gdc88); replace with the preferred email/LinkedIn/Calendly before active outreach.
