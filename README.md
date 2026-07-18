@@ -2,6 +2,12 @@
 
 Practical AI automation, Microsoft 365 / Google Workspace workflows, safe AI-agent operations, and IT process improvement for small businesses and teams.
 
+## Live-site design direction
+
+The landing page uses a dark teal / cream / emerald style inspired by Boris's private Hermes Dashboard Overview and Kanban surfaces: glass cards, soft grid background, status metrics, and kanban-like proof lanes.
+
+![Portfolio homepage preview](assets/portfolio-home-screenshot.png)
+
 ## What I do
 
 I help teams identify and implement safe, useful automations for repetitive office, support, document, and research workflows.
