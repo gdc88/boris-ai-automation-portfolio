@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>CRM Sync Audit — Offline Demo</title>
+<style>
+:root{color-scheme:light;--ink:#142e2c;--paper:#f3f5ef;--sheet:#fff;--line:#cbd5cc;--muted:#4e625a;--green:#165644;--red:#9a301a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1070px;margin:auto;padding:28px 30px 52px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:.81rem;font-weight:700;letter-spacing:.07em}header span:last-child{color:var(--muted);letter-spacing:0}h1{font-size:clamp(2rem,4vw,3.35rem);line-height:1.04;letter-spacing:-.05em;margin:28px 0 8px}h2{font-size:1.12rem;margin:0 0 12px}p{margin:0 0 12px}form{margin:18px 0}fieldset{border:0;padding:0;margin:0}legend{font-size:.875rem;font-weight:700;margin-bottom:8px}nav{display:flex;flex-wrap:wrap;gap:8px}button{min-height:44px;font:inherit;font-weight:650;color:var(--ink);background:var(--sheet);border:1px solid #889e92;border-radius:4px;padding:8px 13px;cursor:pointer}button[aria-pressed=true],button.primary{color:#fff;background:var(--green);border-color:var(--green)}button:focus-visible,summary:focus-visible{outline:3px solid #116daa;outline-offset:3px}.panel{background:var(--sheet);border:1px solid var(--line);padding:17px 20px;margin-top:12px}.summary{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;background:#e8eee8;border:1px solid var(--line)}.summary div{padding:10px 15px}.summary div+div{border-left:1px solid var(--line)}dt{font-size:.86rem;color:var(--muted);font-weight:650}dd{font-size:clamp(1.35rem,3vw,2.1rem);line-height:1.15;letter-spacing:-.04em;margin:3px 0 0;font-weight:740;font-variant-numeric:tabular-nums}#delta{color:var(--red)}#effect{margin:11px 0}.amount{font-variant-numeric:tabular-nums;text-align:right}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}thead th{color:var(--muted);font-size:.8rem}tbody tr.flag{background:#fff0e8;color:#702615}tbody tr:only-child th{border-bottom:0}.action{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0 9px}#status{font-weight:700}#fix{margin:5px 0;color:var(--muted)}details{margin-top:11px}summary{cursor:pointer;font-weight:650}ul{padding-left:22px;margin:6px 0}footer{margin-top:14px;color:var(--muted);font-size:.82rem}[hidden]{display:none!important}@media(max-width:620px){main{padding:18px 12px 30px}.panel{padding:12px}h1{margin-top:18px}.summary div{padding:8px 7px}dt{font-size:.73rem}dd{font-size:1.26rem}th,td{padding:6px 4px;font-size:.77rem}header{font-size:.71rem}}
+</style></head><body><main>
+<header><span>CONSULTING SAMPLE / 01</span><span>Fictional data · Offline</span></header>
+<h1>CRM Sync Audit</h1><p>Find the deal that made the sales report wrong, then test the fix.</p>
+<noscript><p>This offline demo needs JavaScript enabled in your browser.</p></noscript>
+<form><fieldset><legend>Pick a failure to inspect</legend><nav aria-label="Failure cases">
+<button type="button" data-case="duplicate" aria-pressed="true">01 Duplicate webhook</button><button type="button" data-case="invalid" aria-pressed="false">02 Malformed HTTP 200</button><button type="button" data-case="timeout" aria-pressed="false">03 Timeout</button>
+</nav></fieldset></form>
+<section class="panel" aria-labelledby="baseline-label"><h2 id="baseline-label">Before the fix</h2>
+<dl class="summary"><div><dt>CRM total</dt><dd id="expected"></dd></div><div><dt>Sales report</dt><dd id="observed"></dd></div><div><dt>Difference</dt><dd id="delta"></dd></div></dl>
+<p id="effect" aria-live="polite"></p>
+<div class="table"><table aria-label="Reconciliation by deal ID"><thead><tr><th scope="col">Deal</th><th scope="col" class="amount">Expected</th><th scope="col" class="amount">Reported</th><th scope="col">Finding</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="action"><button type="button" class="primary" id="replay">Replay with the fix</button><span id="status" role="status"></span></div>
+<p id="fix"></p><details id="receipt" hidden><summary>Inspect the replay receipt</summary><ul id="logs"></ul></details>
+</section>
+<footer>Sample period: Dec 14–18, 2026 · EUR · This is an offline replay, not a live CRM, n8n or Power BI integration.</footer>
+</main><script>
+'use strict';
+const source = [
+  {id:'D-1042', cents:240000}, {id:'D-1067', cents:135000}, {id:'D-1091', cents:75000},
+];
+const scenarios = {
+  duplicate:{title:'Duplicate webhook', impact:'One deal was counted twice.', fix:'Use a stable CRM deal ID to upsert the report row. Replay the same event twice and verify that the report contains exactly one row for that deal.'},
+  invalid:{title:'Malformed HTTP 200', impact:'A success status hid an unreadable response. One deal disappeared from the report.', fix:'Validate JSON and required fields before marking a sync successful. Log the rejected response and reprocess only after a valid record can be fetched.'},
+  timeout:{title:'Timeout', impact:'The workflow moved on after a timeout. One deal never made it into the report.', fix:'Record the timeout, limit retries, and leave the deal flagged for review if recovery fails. Never mark it reconciled based on a timeout alone.'},
+};
+const sum = rows => rows.reduce((acc,row)=>acc+row.cents,0);
+const wire = row => ({id:row.id,status:200,body:JSON.stringify(row)});
+function parse(event){
+  if(event.status!==200) return null;
+  try {const row=JSON.parse(event.body);return row && row.id===event.id && Number.isSafeInteger(row.cents) && row.cents>=0 ? {id:row.id,cents:row.cents} : null;}
+  catch {return null;}
+}
+function reconcile(rows){
+  const ids = [...new Set([...source,...rows].map(r=>r.id))].sort();
+  return ids.map(id=>{
+    const expected=source.find(r=>r.id===id);
+    const hits=rows.filter(r=>r.id===id), observed=sum(hits);
+    const issue=!expected?'Unexpected':!hits.length?'Missing':hits.length>1?'Duplicate':observed!==expected.cents?'Amount mismatch':'Match';
+    const target=expected?.cents??0;
+    return {id,count:hits.length,expected:target,observed,delta:observed-target,issue};
+  });
+}
+function summarize(rows,logs){ const detail=reconcile(rows); return {total:sum(rows),detail,findings:detail.filter(x=>x.issue!=='Match'),logs}; }
+function run(key,recovery=true){
+  const events=source.map(wire), before=[], after=new Map(), baselineLogs=[], guardedLogs=[];
+  if(key==='duplicate')events.push(wire(source[0]));
+  else if(key==='invalid')events[1]={...events[1],body:'{"id":'};
+  else if(key==='timeout')events[2]={...events[2],status:null};
+  else if(key==='offset')events[2]=wire({id:'D-9000',cents:source[2].cents});
+  else throw new Error('Unknown fixture');
+  for(const event of events){
+    const row=parse(event), id=event.id;
+    if(row){
+      before.push(row); baselineLogs.push({id,code:'posted'});
+      guardedLogs.push({id,code:after.has(id)?'duplicate':'posted'});
+      after.set(id,row);
+    }else{
+      const code=event.status===null?'timeout':'invalid';
+      baselineLogs.push({id,code:'skipped'}); guardedLogs.push({id,code});
+      const snapshot=source.find(r=>r.id===id);
+      const fetched=recovery && snapshot ? parse(wire(snapshot)):null;
+      if(fetched) after.set(id,fetched);
+      guardedLogs.push({id,code:fetched?'recovered':'unresolved'});
+    }
+  }
+  return {source:sum(source),baseline:summarize(before,baselineLogs),guarded:summarize([...after.values()],guardedLogs)};
+}
+if(typeof module!=='undefined') module.exports={run,scenarios,source};
+
+</script><script>
+'use strict';
+const labels={posted:'Accepted one valid deal',duplicate:'Repeat delivery; kept one row',invalid:'HTTP 200 but bad JSON; rejected and logged',timeout:'Timed out; logged without marking success',recovered:'Recovered from the synthetic source fixture',unresolved:'Still missing; flagged for review'};
+const get=id=>document.getElementById(id);
+const eur=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'});
+const money=c=>eur.format(c/100);
+const choices=[...document.querySelectorAll('[data-case]')];
+let result;
+function select(id){
+  result=run(id); choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===id)));
+  get('expected').textContent=money(result.source);get('observed').textContent=money(result.baseline.total);
+  const delta=result.baseline.total-result.source;get('delta').textContent=(delta>0?'+':'')+money(delta);
+  get('effect').textContent=scenarios[id].impact;get('fix').textContent=scenarios[id].fix;get('status').textContent='';
+  get('receipt').hidden=true;get('receipt').open=false;get('logs').replaceChildren();get('rows').replaceChildren();
+  for(const item of result.baseline.detail){const row=document.createElement('tr');if(item.issue!=='Match') row.className='flag';
+    const th=document.createElement('th');th.scope='row';th.textContent=item.id;row.append(th);
+    for(const [text,cls] of [[money(item.expected),'amount'],[money(item.observed),'amount'],[item.count>1?`${item.issue} (${item.count} rows)`:item.issue,'']]){
+      const td=document.createElement('td');td.textContent=text;td.className=cls;row.append(td);
+    }
+    get('rows').append(row);
+  }
+}
+choices.forEach(b=>b.addEventListener('click',()=>select(b.dataset.case)));
+get('replay').addEventListener('click',()=>{
+  const remaining=result.guarded.findings.length;get('status').textContent=`${remaining?'Unreconciled':'Reconciled'}: ${money(result.guarded.total)} · ${remaining} deal discrepancies`;
+  const nodes=result.guarded.logs.map(entry=>{const li=document.createElement('li');li.textContent=`${entry.id} — ${labels[entry.code]}`;return li;});
+  get('logs').replaceChildren(...nodes);get('receipt').hidden=false;get('receipt').open=true;
+});
+select('duplicate');
+</script></body></html>
