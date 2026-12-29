@@ -7,7 +7,7 @@
 <h1>CRM Sync Audit</h1><p>Find the deal that made the sales report wrong, then test the fix.</p>
 <noscript><p>This offline demo needs JavaScript enabled in your browser.</p></noscript>
 <form><fieldset><legend>Pick a failure to inspect</legend><nav aria-label="Failure cases">
-<button type="button" data-case="duplicate" aria-pressed="true">01 Duplicate webhook</button><button type="button" data-case="invalid" aria-pressed="false">02 Malformed HTTP 200</button><button type="button" data-case="timeout" aria-pressed="false">03 Timeout</button>
+<button type="button" data-case="duplicate" aria-pressed="true">01 Duplicate webhook</button><button type="button" data-case="invalid" aria-pressed="false">02 Malformed HTTP 200</button><button type="button" data-case="timeout" aria-pressed="false">03 Timeout</button><button type="button" data-case="offset" aria-pressed="false">04 Matching totals, wrong deals</button>
 </nav></fieldset></form>
 <section class="panel" aria-labelledby="baseline-label"><h2 id="baseline-label">Before the fix</h2>
 <dl class="summary"><div><dt>CRM total</dt><dd id="expected"></dd></div><div><dt>Sales report</dt><dd id="observed"></dd></div><div><dt>Difference</dt><dd id="delta"></dd></div></dl>
@@ -26,6 +26,7 @@ const scenarios = {
   duplicate:{title:'Duplicate webhook', impact:'One deal was counted twice.', fix:'Use a stable CRM deal ID to upsert the report row. Replay the same event twice and verify that the report contains exactly one row for that deal.'},
   invalid:{title:'Malformed HTTP 200', impact:'A success status hid an unreadable response. One deal disappeared from the report.', fix:'Validate JSON and required fields before marking a sync successful. Log the rejected response and reprocess only after a valid record can be fetched.'},
   timeout:{title:'Timeout', impact:'The workflow moved on after a timeout. One deal never made it into the report.', fix:'Record the timeout, limit retries, and leave the deal flagged for review if recovery fails. Never mark it reconciled based on a timeout alone.'},
+  offset:{title:'Matching totals, wrong deals', impact:'All sync events succeeded and the totals match. The report still contains the wrong deal.', fix:'Compare the source and report by deal ID before sign-off. The report owner should trace the unexpected row to the source mapping and rerun the audit after correction.'},
 };
 const sum = rows => rows.reduce((acc,row)=>acc+row.cents,0);
 const wire = row => ({id:row.id,status:200,body:JSON.stringify(row)});
@@ -44,7 +45,10 @@ function reconcile(rows){
     return {id,count:hits.length,expected:target,observed,delta:observed-target,issue};
   });
 }
-function summarize(rows,logs){ const detail=reconcile(rows); return {total:sum(rows),detail,findings:detail.filter(x=>x.issue!=='Match'),logs}; }
+function summarize(rows,logs){
+  const detail=reconcile(rows), findings=detail.filter(x=>x.issue!=='Match');
+  return {total:sum(rows),detail,findings,decision:findings.length?'blocked':'reconciled',logs};
+}
 function run(key,recovery=true){
   const events=source.map(wire), before=[], after=new Map(), baselineLogs=[], guardedLogs=[];
   if(key==='duplicate')events.push(wire(source[0]));
@@ -84,6 +88,7 @@ function select(id){
   get('expected').textContent=money(result.source);get('observed').textContent=money(result.baseline.total);
   const delta=result.baseline.total-result.source;get('delta').textContent=(delta>0?'+':'')+money(delta);
   get('effect').textContent=scenarios[id].impact;get('fix').textContent=scenarios[id].fix;get('status').textContent='';
+  get('replay').textContent=id==='offset'?'Replay with the sign-off check':'Replay with the fix';
   get('receipt').hidden=true;get('receipt').open=false;get('logs').replaceChildren();get('rows').replaceChildren();
   for(const item of result.baseline.detail){const row=document.createElement('tr');if(item.issue!=='Match') row.className='flag';
     const th=document.createElement('th');th.scope='row';th.textContent=item.id;row.append(th);
@@ -95,8 +100,10 @@ function select(id){
 }
 choices.forEach(b=>b.addEventListener('click',()=>select(b.dataset.case)));
 get('replay').addEventListener('click',()=>{
-  const remaining=result.guarded.findings.length;get('status').textContent=`${remaining?'Unreconciled':'Reconciled'}: ${money(result.guarded.total)} · ${remaining} deal discrepancies`;
+  const { decision, findings, total }=result.guarded;
+  get('status').textContent=`${decision==='blocked'?'Sign-off blocked':'Reconciled'}: ${money(total)} · ${findings.length} deal discrepancies`;
   const nodes=result.guarded.logs.map(entry=>{const li=document.createElement('li');li.textContent=`${entry.id} — ${labels[entry.code]}`;return li;});
+  for(const finding of findings){const li=document.createElement('li');li.textContent=`${finding.id} — ${finding.issue} in the report`;nodes.push(li);}
   get('logs').replaceChildren(...nodes);get('receipt').hidden=false;get('receipt').open=true;
 });
 select('duplicate');
